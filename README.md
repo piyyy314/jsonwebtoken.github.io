@@ -62,7 +62,7 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deployment
 
-This fork does not publish production or preview deployments. The upstream project owns the public `jwt.io` deployment. This fork runs GitHub Actions validation only and does not require Vercel credentials or OIDC federation.
+This fork does not publish production or preview deployments. The upstream project owns the public `jwt.io` deployment. This fork runs GitHub Actions validation only and does not require hosting-provider credentials or external identity federation.
 
 ## License
 
