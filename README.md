@@ -49,9 +49,7 @@ npm run generate:library-data
 
 Both commands update `src/data/libraries-next.json`.
 
-Production deployments refresh the star counts automatically using the
-workflow's built-in GitHub token. The production workflow also runs every
-Monday at 06:00 UTC.
+This fork does not run scheduled production deployments. Refresh library star counts manually with the command above when needed.
 
 ## Learn More
 
@@ -62,11 +60,9 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+This fork does not publish production or preview deployments. The upstream project owns the public `jwt.io` deployment. This fork runs GitHub Actions validation only and does not require Vercel credentials or OIDC federation.
 
 ## License
 
