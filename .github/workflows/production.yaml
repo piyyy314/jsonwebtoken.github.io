@@ -2,7 +2,7 @@ name: Refresh Library Metadata
 
 on:
   push:
-    branches: [production]
+    branches: [master]
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
