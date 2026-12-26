@@ -5,6 +5,15 @@ on:
     branches:
       - master
       - chore/retire-vercel-workflows-20261225
+    paths:
+      - "src/**"
+      - "public/**"
+      - "package.json"
+      - "package-lock.json"
+      - "next.config.*"
+      - "wrangler.jsonc"
+      - "open-next.config.ts"
+      - ".github/workflows/cloudflare-workers.yml"
   push:
     branches:
       - master
