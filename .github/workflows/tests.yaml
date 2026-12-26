@@ -20,6 +20,9 @@ jobs:
             - name: Resolve lockfile for compatible Next.js and OpenNext versions
               run: npm install --package-lock-only --ignore-scripts
 
+            - name: Resolve lockfile for compatible Next.js and OpenNext versions
+              run: npm install --package-lock-only --ignore-scripts
+
             - name: Install dependencies
               run: npm ci
 
