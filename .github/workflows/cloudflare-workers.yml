@@ -39,6 +39,14 @@ jobs:
       - name: Resolve the lockfile for the new adapter
         run: npm install --package-lock-only --ignore-scripts
 
+      - name: Upload resolved lockfile for repository sync
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudflare-worker-lockfile
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Install locked dependencies
         run: npm ci
 
@@ -72,10 +80,3 @@ jobs:
           curl -fsS http://127.0.0.1:8787/manifest.webmanifest -o /tmp/opennext-manifest.json
           node -e "JSON.parse(require('node:fs').readFileSync('/tmp/opennext-manifest.json', 'utf8'))"
 
-      - name: Upload resolved lockfile for repository sync
-        uses: actions/upload-artifact@v4
-        with:
-          name: cloudflare-worker-lockfile
-          path: package-lock.json
-          if-no-files-found: error
-          retention-days: 7
