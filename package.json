@@ -28,7 +28,6 @@
     "@types/mdx": "^2.0.13",
     "@types/negotiator": "^0.6.3",
     "@types/prismjs": "^1.26.3",
-    "@vercel/analytics": "^1.4.1",
     "base64url": "^3.0.1",
     "bowser": "^2.11.0",
     "clsx": "^2.1.1",
