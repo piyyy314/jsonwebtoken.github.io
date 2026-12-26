@@ -6,12 +6,6 @@ First, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:1234](http://localhost:1234) with your browser to see the result. Edit `src/app/[language]/page.tsx` to change the home page.
@@ -34,16 +28,33 @@ Both commands update `src/data/libraries-next.json`. A scheduled GitHub Actions 
 
 ## Validation
 
-Pull requests and pushes to `master` run the repository's lint, type-check, production build, Vitest, and Playwright checks through the `Run Tests` workflow.
+Pull requests and pushes to `master` run the repository's lint, type-check, production build, Vitest, and Playwright checks through the `Run Tests` workflow. The Cloudflare Workers workflow builds the OpenNext Worker and runs a local Workers-runtime smoke test; it does not deploy production from a pull request.
 
-## Deployment
+## Cloudflare Workers deployment
 
-The former Vercel deployment workflows have been retired. A replacement hosting target has not yet been configured for this repository; no deployment is performed by the validation or library-metadata workflows.
+The former Vercel deployment workflows and project configuration have been retired. This application is configured for Cloudflare Workers using the OpenNext adapter.
+
+After installing dependencies and verifying the local Workers preview:
+
+```bash
+npm ci
+npm run cf:build
+npm run cf:preview
+```
+
+Deploy only after reviewing the preview and configuring the Cloudflare account, Worker secrets, and production route:
+
+```bash
+npm run cf:deploy
+```
+
+The Cloudflare Worker is named `jsonwebtoken-github-io`. Keep the generated `.open-next/` output and local Wrangler state out of Git. The CI workflow resolves and uploads the updated lockfile as an artifact; synchronize that generated lockfile into the branch before merging.
 
 ## Learn More
 
 - [Next.js Documentation](https://nextjs.org/docs)
-- [Learn Next.js](https://nextjs.org/learn)
+- [Cloudflare OpenNext adapter](https://developers.cloudflare.com/workers/framework-guides/web-apps/opennext/)
+- [OpenNext Cloudflare documentation](https://opennext.js.org/cloudflare)
 
 ## License
 
