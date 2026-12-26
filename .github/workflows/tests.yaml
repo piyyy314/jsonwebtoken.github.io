@@ -1,59 +1,65 @@
 name: Run Tests
 
 on:
-    pull_request:
-        branches: [master]
-    push:
-        branches: [master]
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
 
 jobs:
-    quality:
-        runs-on: ubuntu-latest
-        steps:
-            - uses: actions/checkout@v4
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
-            - name: Setup Node.js
-              uses: actions/setup-node@v4
-              with:
-                node-version: '24'
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
 
-            - name: Install dependencies
-              run: npm ci
+      - name: Resolve lockfile for compatible Next.js and OpenNext versions
+        run: npm install --package-lock-only --ignore-scripts
 
-            - name: Run ESLint
-              run: npm run lint
+      - name: Install dependencies
+        run: npm ci
 
-            - name: Check types
-              run: npm run typecheck
+      - name: Run ESLint
+        run: npm run lint
 
-            - name: Build
-              run: npm run build
+      - name: Check types
+        run: npm run typecheck
 
-    test:
-        runs-on: ubuntu-latest
-        steps:
-            - uses: actions/checkout@v4
+      - name: Build
+        run: npm run build
 
-            - name: Setup Node.js
-              uses: actions/setup-node@v4
-              with:
-                node-version: '24'
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
-            - name: Install dependencies
-              run: npm ci
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
 
-            - name: Run Vitest
-              run: npx vitest run
+      - name: Resolve lockfile for compatible Next.js and OpenNext versions
+        run: npm install --package-lock-only --ignore-scripts
 
-            - name: Install Playwright Browsers
-              run: npx playwright install --with-deps
+      - name: Install dependencies
+        run: npm ci
 
-            - name: Run Playwright Tests
-              run: NODE_OPTIONS="--no-experimental-strip-types" npx playwright test
+      - name: Run Vitest
+        run: npx vitest run
 
-            - name: Upload Playwright Traces
-              if: failure()
-              uses: actions/upload-artifact@v4
-              with:
-                name: playwright-traces
-                path: test-results/**/trace.zip
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps
+
+      - name: Run Playwright Tests
+        run: NODE_OPTIONS="--no-experimental-strip-types" npx playwright test
+
+      - name: Upload Playwright Traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results/**/trace.zip

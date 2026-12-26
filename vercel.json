@@ -1,3 +1,0 @@
-{
-  "installCommand": "node scripts/oidc-install.mjs"
-}
