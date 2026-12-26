@@ -14,7 +14,7 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result. Edit `app/page.tsx` to change the home page.
+Open [http://localhost:1234](http://localhost:1234) with your browser to see the result. Edit `src/app/[language]/page.tsx` to change the home page.
 
 ## Generate Data for Libraries page
 
