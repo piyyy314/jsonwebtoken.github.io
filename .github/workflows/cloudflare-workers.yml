@@ -1,0 +1,70 @@
+name: Cloudflare Workers Build
+
+on:
+  pull_request:
+    branches:
+      - master
+      - chore/retire-vercel-workflows-20261225
+  push:
+    branches:
+      - master
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "package.json"
+      - "package-lock.json"
+      - "next.config.mjs"
+      - "wrangler.jsonc"
+      - "open-next.config.ts"
+      - ".github/workflows/cloudflare-workers.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  cloudflare-workers-build:
+    name: OpenNext build and runtime smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Build Cloudflare Worker
+        run: npm run cf:build
+
+      - name: Start local Workers runtime preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx opennextjs-cloudflare preview --port 8787 > /tmp/opennext-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+
+          ready=0
+          for attempt in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:8787/en -o /tmp/opennext-home.html; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+
+          if [ "$ready" -ne 1 ]; then
+            cat /tmp/opennext-preview.log
+            exit 1
+          fi
+
+          test -s /tmp/opennext-home.html
+          grep -qi '<title>' /tmp/opennext-home.html
+          curl -fsS http://127.0.0.1:8787/manifest.webmanifest -o /tmp/opennext-manifest.json
+          node -e "JSON.parse(require('node:fs').readFileSync('/tmp/opennext-manifest.json', 'utf8'))"
