@@ -38,7 +38,13 @@ Pull requests and pushes to `master` run the repository's lint, type-check, prod
 
 ## Deployment
 
-The former Vercel deployment workflows have been retired. A replacement hosting target has not yet been configured for this repository; no deployment is performed by the validation or library-metadata workflows.
+The former Vercel deployment workflows have been retired. Cloudflare Workers build support is provided through the OpenNext adapter:
+
+- `npm run cf:build` builds the Next.js application for Workers.
+- `npm run cf:preview` builds and starts a local Workers runtime preview.
+- `npm run cf:deploy` deploys the configured staging Worker when authenticated with Cloudflare.
+
+The Cloudflare CI workflow builds and smoke-tests the Worker locally; it does not deploy or attach a custom domain. No production Worker or custom domain has been promoted from this repository.
 
 ## Learn More
 
